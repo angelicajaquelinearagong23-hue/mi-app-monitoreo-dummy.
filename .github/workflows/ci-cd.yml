@@ -1,0 +1,15 @@
+name: CI/CD Pipeline
+on: [push, pull_request]
+jobs:
+test:
+runs-on: ubuntu-latest
+steps:
+- uses: actions/checkout@v2
+- name: Instalar Node.js
+uses: actions/setup-node@v2
+with:
+node-version: '14'
+- name: Instalar dependencias
+run: npm install
+- name: Ejecutar pruebas
+ run: npm test
